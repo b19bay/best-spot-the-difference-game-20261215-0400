@@ -1,0 +1,99 @@
+/* Double Take! — layout and chrome. Panels are 560x420 logical pixels. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2b3a67 0%, #141b33 55%, #0b1020 100%);
+  color: #f2f4ff;
+  min-height: 100vh;
+  display: flex; justify-content: center;
+}
+#app { width: 1240px; max-width: 98vw; padding: 14px 10px 10px; }
+
+#topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+#brand { display: flex; gap: 12px; align-items: center; }
+#logo {
+  width: 52px; height: 52px; border-radius: 14px; font-size: 34px; line-height: 52px;
+  text-align: center; background: linear-gradient(135deg, #ffb340, #ff5d73); color: #fff;
+  box-shadow: 0 6px 18px rgba(255, 93, 115, .45);
+}
+#brand h1 { font-size: 30px; letter-spacing: .5px; }
+#tagline { color: #aebadd; font-size: 14px; margin-top: 1px; }
+#sceneTabs { display: flex; gap: 8px; }
+.sceneTab {
+  border: 2px solid #3a4670; background: #1c2547; color: #cdd6f5; cursor: pointer;
+  border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600;
+}
+.sceneTab.active { background: #ffb340; border-color: #ffb340; color: #40260a; }
+.sceneTab.done { border-color: #37c978; color: #8ff0b8; }
+.sceneTab.done.active { background: #37c978; color: #06351a; }
+
+#hud { display: flex; gap: 10px; align-items: stretch; margin-bottom: 12px; }
+.hudBox {
+  background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px; padding: 8px 16px; display: flex; flex-direction: column; justify-content: center;
+}
+.hudLabel { font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px; color: #93a3cf; }
+#sceneName { font-size: 20px; }
+#counterBox { align-items: center; background: linear-gradient(135deg, #ff5d73, #ff8a3d); border: none; min-width: 150px; }
+#foundCount { font-size: 13px; font-weight: 600; color: #ffe9ec; }
+#leftCount { font-size: 30px; line-height: 1.05; text-shadow: 0 2px 0 rgba(0,0,0,.25); }
+#timerBox { flex: 1; }
+#timerTrack { height: 14px; background: rgba(255,255,255,.15); border-radius: 999px; overflow: hidden; margin: 4px 0; }
+#timerFill { height: 100%; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #37c978, #b8e62e); transition: width .2s linear; }
+#timerFill.low { background: linear-gradient(90deg, #ff5d73, #ffb340); }
+#timerText { font-size: 18px; }
+#scoreBox { min-width: 130px; align-items: flex-end; }
+#scoreText { font-size: 24px; }
+#streakText { font-size: 13px; color: #ffb340; font-weight: 700; min-height: 16px; }
+#hud button {
+  border: none; cursor: pointer; border-radius: 14px; padding: 0 20px;
+  font-size: 17px; font-weight: 700; color: #40260a; background: #ffd23d;
+  box-shadow: 0 4px 0 #c79a12;
+}
+#hud button:active { transform: translateY(3px); box-shadow: 0 1px 0 #c79a12; }
+#hud button:disabled { opacity: .45; cursor: default; }
+#restartBtn { background: #2a3560; color: #cdd6f5; box-shadow: 0 4px 0 #171f3d; }
+
+#stage { position: relative; display: flex; gap: 14px; align-items: center; justify-content: center; }
+.panelWrap { position: relative; }
+.panelWrap canvas {
+  width: 560px; height: 420px; display: block; border-radius: 16px; cursor: crosshair;
+  border: 4px solid #f2f4ff; box-shadow: 0 14px 34px rgba(0,0,0,.5); background: #87b5d9;
+}
+.panelWrap figcaption {
+  position: absolute; left: 14px; bottom: 12px; background: rgba(10,14,30,.72); color: #fff;
+  font-size: 12px; font-weight: 800; letter-spacing: 2px; padding: 4px 10px; border-radius: 999px;
+}
+#versus { font-size: 34px; font-weight: 900; color: #ffb340; text-shadow: 0 3px 0 rgba(0,0,0,.4); }
+
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 11, 24, .55); border-radius: 16px; z-index: 5;
+}
+#overlay[hidden] { display: none; }
+#overlayCard {
+  background: linear-gradient(160deg, #fff8ea, #ffe3b3); color: #3a2a10; text-align: center;
+  border-radius: 22px; padding: 30px 44px; box-shadow: 0 22px 50px rgba(0,0,0,.55);
+  animation: pop .35s cubic-bezier(.2, 1.6, .4, 1);
+}
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+#overlayTitle { font-size: 36px; margin-bottom: 6px; }
+#overlayText { font-size: 17px; color: #6b5322; }
+#overlayStars { font-size: 40px; letter-spacing: 8px; margin: 10px 0 14px; color: #f5a623; }
+#overlayBtn {
+  border: none; cursor: pointer; border-radius: 999px; padding: 13px 30px;
+  font-size: 18px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #ff5d73, #ff8a3d);
+  box-shadow: 0 5px 0 #c2432f;
+}
+
+#helpbar {
+  display: flex; gap: 26px; justify-content: center; margin-top: 12px;
+  color: #93a3cf; font-size: 14px; flex-wrap: wrap;
+}
+#penaltyNote { color: #ff9aa8; font-weight: 600; }
+#message { color: #8ff0b8; font-weight: 700; min-width: 180px; }
+.shake { animation: shake .3s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px); }
+  55% { transform: translateX(6px); } 80% { transform: translateX(-3px); }
+}

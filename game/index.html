@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take! Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo">◐</div>
+      <div>
+        <h1>Double Take!</h1>
+        <p id="tagline">Spot the difference · 4 scenes · 33 sneaky changes</p>
+      </div>
+    </div>
+    <div id="sceneTabs" role="tablist" aria-label="Scenes"></div>
+  </header>
+
+  <section id="hud">
+    <div class="hudBox" id="sceneBox">
+      <span class="hudLabel" id="sceneLabel">Scene 1 of 4</span>
+      <strong id="sceneName">Harbor Dawn</strong>
+    </div>
+    <div class="hudBox" id="counterBox">
+      <span id="foundCount">0 found</span>
+      <strong id="leftCount">5 LEFT</strong>
+    </div>
+    <div class="hudBox" id="timerBox">
+      <span class="hudLabel">Time</span>
+      <div id="timerTrack"><div id="timerFill"></div></div>
+      <strong id="timerText">90s</strong>
+    </div>
+    <div class="hudBox" id="scoreBox">
+      <span class="hudLabel">Score</span>
+      <strong id="scoreText">0</strong>
+      <span id="streakText"></span>
+    </div>
+    <button id="hintBtn" type="button">★ Hint <span id="hintCount">×3</span></button>
+    <button id="restartBtn" type="button">Restart</button>
+  </section>
+
+  <main id="stage">
+    <figure class="panelWrap">
+      <canvas id="panelLeft" width="1120" height="840"></canvas>
+      <figcaption>ORIGINAL</figcaption>
+    </figure>
+    <div id="versus">≠</div>
+    <figure class="panelWrap">
+      <canvas id="panelRight" width="1120" height="840"></canvas>
+      <figcaption>THE TWIN</figcaption>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlayCard">
+        <h2 id="overlayTitle">Scene clear!</h2>
+        <p id="overlayText"></p>
+        <div id="overlayStars"></div>
+        <button id="overlayBtn" type="button">Next scene →</button>
+      </div>
+    </div>
+  </main>
+
+  <footer id="helpbar">
+    <span>Click a difference on either picture</span>
+    <span>Arrows move the ring · Enter marks · H = hint</span>
+    <span id="penaltyNote">Wrong click: −5 seconds</span>
+    <span id="message" role="status"></span>
+  </footer>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
